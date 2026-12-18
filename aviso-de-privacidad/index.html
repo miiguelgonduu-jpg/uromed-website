@@ -24,14 +24,14 @@
     <meta name="twitter:image" content="https://consultoriosuromed.com/hero_clean_bluegray.jpg">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/uromed-logo-u.png">
+    <link rel="icon" type="image/webp" href="/marca.webp">
     <link rel="apple-touch-icon" href="/uromed-logo-u.png">
 
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anaheim&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/interior.css">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="/uromed-analytics.js" defer></script>
 
@@ -61,7 +61,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
             <div class="flex items-center justify-between">
                 <a href="/" class="flex items-center gap-3 group">
-                    <img src="/uromed-logo-u.png" alt="UROMED" class="h-10 w-auto transition-transform group-hover:scale-105">
+                    <img src="/marca.webp" width="186" height="304" alt="UROMED" class="h-10 w-auto transition-transform group-hover:scale-105">
                     <div>
                         <span class="font-serif-title text-xl font-bold tracking-tight text-[#0c1527] block">UROMED</span>
                         <span class="text-[10px] tracking-widest uppercase font-semibold text-[#ac2428] block -mt-1">Dr. Israel Jiménez</span>
@@ -83,7 +83,7 @@
                         <i data-lucide="message-circle" class="w-4 h-4"></i>
                         <span>Agenda tu consulta</span>
                     </a>
-                    <button id="mobile-toggle" aria-label="Menú" class="lg:hidden p-2 text-slate-700 hover:text-[#ac2428]">
+                    <button id="mobile-toggle" aria-controls="mobile-drawer" aria-expanded="false" aria-label="Menú" class="lg:hidden p-2 text-slate-700 hover:text-[#ac2428]">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
@@ -269,7 +269,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row justify-between items-center gap-6 border-b border-slate-800/80 pb-8">
                 <div class="flex items-center gap-3">
-                    <img src="/uromed-logo-u.png" alt="UROMED" class="h-10 w-auto filter drop-shadow-[0_0_8px_rgba(172,36,40,0.5)]">
+                    <img src="/marca.webp" width="186" height="304" alt="UROMED" class="h-10 w-auto filter drop-shadow-[0_0_8px_rgba(172,36,40,0.5)]">
                     <div>
                         <h4 class="font-serif-title text-xl font-bold text-white">UROMED</h4>
                         <p class="text-xs text-slate-400">Dr. Israel Jiménez Heredia • Urólogo Certificado</p>
@@ -294,12 +294,13 @@
     </footer>
 
     <script>
-        lucide.createIcons();
+        if (window.lucide) lucide.createIcons();
         const toggleBtn = document.getElementById('mobile-toggle');
         const drawer = document.getElementById('mobile-drawer');
         if (toggleBtn && drawer) {
             toggleBtn.addEventListener('click', () => {
-                drawer.classList.toggle('hidden');
+                const closed = drawer.classList.toggle('hidden');
+                toggleBtn.setAttribute('aria-expanded', String(!closed));
             });
         }
     </script>

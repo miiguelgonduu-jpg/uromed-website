@@ -28,7 +28,7 @@
     <meta name="twitter:image" content="https://consultoriosuromed.com/hero_clean_bluegray.jpg">
 
     <!-- Favicon & Touch Icons -->
-    <link rel="icon" type="image/png" href="/uromed-logo-u.png">
+    <link rel="icon" type="image/webp" href="/marca.webp">
     <link rel="apple-touch-icon" href="/uromed-logo-u.png">
 
     <!-- Geo Metadata -->
@@ -40,46 +40,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Estilos compilados -->
+    <link rel="stylesheet" href="/inicio.css">
     
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Tailwind Configuration: UROMED Crimson + Oxford Navy + Blanco Hueso / Blanco Humo -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Anaheim"', 'sans-serif'],
-                        serif: ["'Inter'", '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-                        title: ["'Inter'", '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-                        apple: ["'Inter'", '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-                        elegant: ["'Inter'", '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-                    },
-                    colors: {
-                        uromed: {
-                            dark: '#0c1527',      /* Deep Oxford Luxury Navy */
-                            primary: '#ac2428',   /* Tono carmesí oficial de la 'U' de UROMED */
-                            accent: '#c22d32',    /* Carmesí vibrante */
-                            wine: '#6a1317',      /* Vino tinto profundo */
-                            light: '#fdf2f2',     /* Tinte suave carmesí */
-                            bone: '#faf8f5',      /* Blanco Hueso */
-                            smoke: '#f5f3ee',     /* Blanco Humo */
-                        },
-                        medical: {
-                            dark: '#0c1527',
-                            primary: '#ac2428',
-                            accent: '#c22d32',
-                            sky: '#e87377',       /* Rosa carmesí sutil */
-                            cream: '#faf8f5',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 
     <style>
         /* Base page styling in Blanco Hueso & Anaheim con tamaño de lectura aumentado */
@@ -185,18 +151,6 @@
             box-shadow: 0 25px 60px -15px rgba(12, 21, 39, 0.35), 0 0 50px rgba(172, 36, 40, 0.28);
         }
 
-        .aura-pulse {
-            animation: auraPulse 6s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
-            will-change: transform, opacity;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            transform: translateZ(0);
-        }
-        @keyframes auraPulse {
-            0% { transform: scale(0.97) translateZ(0); opacity: 0.60; }
-            100% { transform: scale(1.04) translateZ(0); opacity: 0.85; }
-        }
-
         /* ================= APPLE-GRADE SMOOTH SCROLL & REVEAL ANIMATIONS ================= */
         /* Estado inicial: invisible y desplazado hacia abajo */
         .apple-reveal {
@@ -287,6 +241,14 @@
             transform-origin: top center;
             max-height: 90px;
             opacity: 1;
+        }
+        @media (max-width: 767px) {
+            #secondary-nav:has([aria-expanded="true"]) {
+                max-height: 60vh;
+                max-height: 60dvh;
+                overflow-y: auto;
+                transition: none;
+            }
         }
         #secondary-nav.nav-hidden {
             max-height: 0px !important;
@@ -538,18 +500,18 @@
           "founder": {
             "@id": "https://consultoriosuromed.com/#physician"
           },
-          "medicalSpecialty": "https://schema.org/Urology",
+          "medicalSpecialty": "https://schema.org/Urologic",
           "department": [
             { "@id": "https://consultoriosuromed.com/#clinic-aquiles-serdan" },
             { "@id": "https://consultoriosuromed.com/#clinic-la-piedad" }
           ]
         },
         {
-          "@type": "Physician",
+          "@type": ["Person", "Physician"],
           "@id": "https://consultoriosuromed.com/#physician",
           "name": "Dr. Israel Jiménez Heredia",
           "jobTitle": "Especialista en Urología, Andrología y Cirugía de Mínima Invasión",
-          "medicalSpecialty": "https://schema.org/Urology",
+          "medicalSpecialty": "https://schema.org/Urologic",
           "description": "Médico especialista en urología avanzada, cirugía láser de próstata HoLEP, endourología, litiasis urinaria y salud masculina en Zamora y La Piedad, Michoacán.",
           "url": "https://consultoriosuromed.com/dr-israel-jimenez/",
           "image": "https://consultoriosuromed.com/hero_clean_bluegray.jpg",
@@ -561,16 +523,20 @@
         {
           "@type": "MedicalClinic",
           "@id": "https://consultoriosuromed.com/#clinic-aquiles-serdan",
-          "name": "UROMED - Sede Aquiles Serdán",
+          "name": "UROMED Zamora",
           "parentOrganization": {
             "@id": "https://consultoriosuromed.com/#organization"
           },
+          "url": "https://consultoriosuromed.com/ubicaciones/#zamora",
+          "hasMap": "https://www.google.com/maps?cid=14354735186353653765",
+          "geo": {"@type": "GeoCoordinates", "latitude": 19.985795, "longitude": -102.282332},
           "telephone": "+523511502304",
-          "medicalSpecialty": "https://schema.org/Urology",
+          "medicalSpecialty": "https://schema.org/Urologic",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Aquiles Serdán Sur 93",
             "addressLocality": "Zamora",
+            "postalCode": "59600",
             "addressRegion": "Michoacán",
             "addressCountry": "MX"
           }
@@ -583,8 +549,9 @@
           "parentOrganization": {
             "@id": "https://consultoriosuromed.com/#organization"
           },
+          "url": "https://consultoriosuromed.com/ubicaciones/#la-piedad",
           "telephone": "+523511502304",
-          "medicalSpecialty": "https://schema.org/Urology",
+          "medicalSpecialty": "https://schema.org/Urologic",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "La Piedad",
@@ -599,7 +566,7 @@
           "alternateName": "Enucleación Prostática con Láser Holmium",
           "procedureType": "https://schema.org/SurgicalProcedure",
           "bodyLocation": "Próstata",
-          "relevantSpecialty": "https://schema.org/Urology",
+          "relevantSpecialty": "https://schema.org/Urologic",
           "url": "https://consultoriosuromed.com/cirugia-prostata-holep/",
           "description": "Cirugía láser transuretral de mínima invasión para el agrandamiento prostático benigno, con rápida recuperación y mínimo sangrado."
         },
@@ -610,7 +577,7 @@
           "alternateName": "Litotricia y Fragmentación de Cálculos Urinarios",
           "procedureType": "https://schema.org/NonInvasiveProcedure",
           "bodyLocation": "Riñón y Vías Urinarias",
-          "relevantSpecialty": "https://schema.org/Urology",
+          "relevantSpecialty": "https://schema.org/Urologic",
           "url": "https://consultoriosuromed.com/calculos-renales/",
           "description": "Diagnóstico temprano y tratamiento endourológico mínimamente invasivo para piedras en el riñón y litiasis urinaria en Zamora."
         },
@@ -629,37 +596,6 @@
     </script>
 </head>
 <body id="home" class="font-sans text-slate-800 antialiased transition-colors duration-300">
-
-    <!-- ================= 0. PRELOADER INTRO APPLE-STYLE CON LA 'U' DE UROMED ================= -->
-    <div id="uromed-splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#070d19] transition-all duration-1000 ease-out cursor-pointer select-none">
-        <!-- Ambient radiant crimson glow aura expanding -->
-        <div id="splash-aura" class="absolute w-80 h-80 sm:w-[450px] sm:h-[450px] rounded-full bg-[#ac2428]/35 blur-[90px] aura-pulse pointer-events-none transition-all duration-1000"></div>
-        
-        <div class="relative z-10 flex flex-col items-center text-center px-4">
-            <!-- La 'U' de UROMED con animación Apple-grade (scale + blur focus) -->
-            <div id="splash-logo" class="transform scale-105 opacity-0 blur-md transition-all duration-1000 ease-out">
-                <img 
-                    src="uromed-logo-u.png" 
-                    alt="UROMED U" 
-                    class="h-36 sm:h-52 w-auto filter drop-shadow-[0_0_45px_rgba(172,36,40,0.85)] brightness-105"
-                >
-            </div>
-
-            <!-- Tipografía de presentación médica de alta gama -->
-            <div id="splash-text" class="mt-8 opacity-0 translate-y-3 transition-all duration-800 delay-300 max-w-full px-2">
-                <h2 class="text-2xl sm:text-3xl font-serif tracking-[0.2em] sm:tracking-[0.3em] text-white font-semibold">
-                    UROMED
-                </h2>
-                <p class="text-[11px] sm:text-xs md:text-sm tracking-[0.16em] sm:tracking-[0.35em] text-[#e87377] uppercase mt-2 font-medium">
-                    Centro de Alta Especialidad Urológica
-                </p>
-                <div class="w-16 h-0.5 bg-[#ac2428] mx-auto mt-4 rounded-full shadow-[0_0_12px_#ac2428]"></div>
-                <p class="text-[10px] sm:text-[11px] tracking-wider sm:tracking-widest text-slate-400 uppercase mt-3">
-                    Dr. Israel Jimenez Heredia • Atención Privada VIP
-                </p>
-            </div>
-        </div>
-    </div>
 
     <!-- ================= TOP VIP ANNOUNCEMENT BAR ================= -->
     <div class="bg-[#0c1527] text-slate-200 text-xs py-2.5 px-4 border-b border-[#ac2428]/30 hidden sm:block">
@@ -682,11 +618,11 @@
             <div class="py-3 sm:py-4 border-b border-stone-200/60">
                 <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 lg:gap-4 w-full">
                     <!-- Left: Logo + Phone (Desktop) / Logo (Mobile) -->
-                    <div class="flex items-center justify-between lg:justify-start gap-2 sm:gap-4 shrink-0 order-1 w-auto lg:w-[260px]">
+                    <div class="flex items-center justify-between lg:justify-start gap-2 sm:gap-4 shrink-0 order-1 w-auto lg:w-[214px]">
                         <a href="#home" class="flex items-center gap-1.5 sm:gap-3 group" title="UROMED - Dr. Israel Jiménez">
                             <div class="relative flex items-center justify-center p-0.5 sm:p-1.5">
                                 <div class="absolute inset-0 bg-[#ac2428]/25 rounded-full blur-md sm:blur-xl group-hover:bg-[#ac2428]/45 transition duration-300"></div>
-                                <img src="uromed-logo-u.png" alt="Logo UROMED" class="h-9 sm:h-12 lg:h-20 w-auto relative z-10 filter drop-shadow-[0_0_12px_rgba(172,36,40,0.5)] hover:scale-105 transition-transform duration-300">
+                                <img src="/marca.webp" width="186" height="304" alt="Logo UROMED" class="h-9 sm:h-12 lg:h-20 w-auto relative z-10 filter drop-shadow-[0_0_12px_rgba(172,36,40,0.5)] hover:scale-105 transition-transform duration-300">
                             </div>
                             <span class="font-serif font-bold text-sm sm:text-base tracking-wider text-slate-900 lg:hidden">UROMED</span>
                         </a>
@@ -697,7 +633,7 @@
                     </div>
 
                     <!-- Right: Mobile Action Buttons (Llamar + Cita VIP) / Desktop VIP Button -->
-                    <div class="flex items-center gap-1.5 shrink-0 order-2 lg:order-3 w-auto lg:w-[260px] lg:justify-end">
+                    <div class="flex items-center gap-1.5 shrink-0 order-2 lg:order-3 w-auto lg:w-[214px] lg:justify-end">
                         <a href="tel:+523511502304" class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 border border-stone-300 rounded-lg text-[11px] font-semibold text-slate-700 bg-white shadow-sm active:scale-95 transition">
                             <i data-lucide="phone" class="w-3 h-3 text-[#ac2428]"></i>
                             <span>Llamar</span>
@@ -710,14 +646,14 @@
                     </div>
 
                     <!-- Center: Single Semantic H1 for Entire Page (Accessible on Mobile and Desktop) -->
-                    <div class="w-full lg:w-auto lg:flex-1 text-center px-1 lg:px-2 max-w-5xl mx-auto order-3 lg:order-2 mt-1 lg:mt-0">
-                        <h1 class="text-base sm:text-xl lg:text-[1.85rem] xl:text-[2.1rem] font-black text-slate-900 tracking-tight leading-snug lg:leading-tight break-words lg:whitespace-nowrap">
+                    <div class="w-full lg:w-auto lg:flex-1 min-w-0 text-center px-1 lg:px-2 max-w-5xl mx-auto order-3 lg:order-2 mt-1 lg:mt-0">
+                        <h1 class="text-base sm:text-xl lg:text-[1.4rem] xl:text-[1.65rem] text-balance font-black text-slate-900 tracking-tight leading-snug lg:leading-tight break-words">
                             Urólogo en Zamora, Michoacán — Dr. Israel Jiménez Heredia
                         </h1>
-                        <p class="text-[11px] sm:text-xs md:text-sm lg:text-[16px] font-bold specialist-glow tracking-tight lg:tracking-wide mt-0.5 lg:mt-1 leading-tight break-words lg:whitespace-nowrap">
+                        <p class="text-[11px] sm:text-xs md:text-sm lg:text-[16px] font-bold specialist-glow tracking-tight lg:tracking-wide mt-0.5 lg:mt-1 leading-tight break-words">
                             Especialista en Urología Avanzada, Andrología y Cirugía de Mínima Invasión
                         </p>
-                        <p class="text-[9.5px] sm:text-[10px] md:text-xs lg:text-sm text-slate-500 dark:text-slate-400 mt-0.5 lg:mt-1 tracking-tight lg:tracking-wider uppercase font-medium leading-tight break-words lg:whitespace-nowrap">
+                        <p class="text-[9.5px] sm:text-[10px] md:text-xs lg:text-sm text-slate-500 dark:text-slate-400 mt-0.5 lg:mt-1 tracking-tight lg:tracking-wider uppercase font-medium leading-tight break-words">
                             Salud Masculina • Fertilidad • Endourología <span class="ampersand">&amp;</span> Láser HoLEP | Centro UROMED
                         </p>
                     </div>
@@ -728,7 +664,7 @@
             <nav id="secondary-nav" class="py-3 border-t border-stone-200/50 dark:border-slate-800/60">
                 <div class="flex justify-between items-center md:hidden">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Menú de Navegación</span>
-                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="text-slate-700 hover:text-[#ac2428] focus:outline-none p-1">
+                    <button id="mobile-menu-btn" aria-label="Menú" aria-controls="mobile-menu-drawer" aria-expanded="false" class="text-slate-700 hover:text-[#ac2428] focus-visible:outline p-2">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
@@ -767,7 +703,8 @@
         <!-- Fullscreen Panoramic Background: Dr. Israel & Luxury HD Smooth Blue-Gray Studio (No Box, No Cuts, Full Bleed) -->
         <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden bg-[#07121b]">
             <img 
-                src="hero_clean_bluegray.jpg" 
+                src="/portada.webp" width="2560" height="1440"
+                srcset="/portada-movil.webp 1600w, /portada.webp 2560w" sizes="(max-width: 639px) 800px, 100vw"
                 alt="Dr. Israel Jimenez Heredia - Urólogo en Zamora UROMED" 
                 fetchpriority="high"
                 decoding="async"
@@ -1211,7 +1148,7 @@
 
                     <div class="relative w-64 sm:w-80 h-[380px] sm:h-[460px] overflow-hidden rounded-3xl luxury-image-glow border border-stone-200/60 bg-white/30 p-2">
                         <img 
-                            src="imagenes editadas ISRAEL UROLOGO (8).png" 
+                            src="/dr-israel.webp" width="800" height="1202"
                             alt="Dr. Israel Jiménez Heredia - Urólogo en Zamora" 
                             loading="lazy"
                             decoding="async"
@@ -1399,13 +1336,13 @@
                         </p>
                         <div class="flex items-start gap-2.5 text-sm text-slate-700 font-medium mb-6">
                             <i data-lucide="map-pin" class="w-5 h-5 text-[#ac2428] shrink-0 mt-0.5"></i>
-                            <span>Aquiles Serdán Sur 93, Zamora, Michoacán, México.</span>
+                            <span>Aquiles Serdán Sur 93, Centro, 59600 Zamora, Michoacán, México.</span>
                         </div>
                     </div>
                     <div class="pt-4 border-t border-stone-200 space-y-3">
-                        <a href="https://www.google.com/maps/search/?api=1&query=Aquiles+Serd%C3%A1n+Sur+93,+Zamora,+Michoac%C3%A1n" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white border border-stone-300 text-xs sm:text-sm font-bold text-slate-800 hover:border-[#ac2428] hover:text-[#ac2428] transition shadow-sm">
+                        <a href="https://www.google.com/maps?cid=14354735186353653765" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white border border-stone-300 text-xs sm:text-sm font-bold text-slate-800 hover:border-[#ac2428] hover:text-[#ac2428] transition shadow-sm">
                             <i data-lucide="map" class="w-4 h-4 text-[#ac2428]"></i>
-                            <span>Abrir en Google Maps</span>
+                            <span>Ver UROMED Zamora en Google Maps</span>
                         </a>
                         <a href="https://wa.me/523511502304?text=Hola%20Dr.%20Israel%2C%20quisiera%20agendar%20consulta%20en%20sede%20Aquiles%20Serd%C3%A1n%20Sur%2093" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0c1527] hover:bg-[#ac2428] text-xs sm:text-sm font-bold text-white transition shadow-sm">
                             <i data-lucide="calendar" class="w-4 h-4"></i>
@@ -1626,7 +1563,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row justify-between items-center gap-6 border-b border-slate-800/80 pb-8">
                 <div class="flex items-center gap-3">
-                    <img src="uromed-logo-u.png" alt="UROMED U" class="h-10 w-auto filter drop-shadow-[0_0_8px_rgba(172,36,40,0.5)]">
+                    <img src="/marca.webp" width="186" height="304" alt="UROMED U" class="h-10 w-auto filter drop-shadow-[0_0_8px_rgba(172,36,40,0.5)]">
                     <div>
                         <h4 class="font-serif text-xl font-bold text-white">UROMED</h4>
                         <p class="text-xs text-slate-400">Centro de Alta Especialidad Urológica • Dr. Israel Jiménez Heredia</p>
@@ -1657,12 +1594,12 @@
     <!-- ================= FLOATING DARK MODE TOGGLE BUTTON ================= -->
     <button 
         id="floating-dark-toggle" 
-        aria-label="Alternar Dark Mode"
-        class="fixed bottom-4 left-3.5 sm:bottom-6 sm:left-6 z-40 flex items-center justify-center gap-2 p-3 sm:px-5 sm:py-3.5 rounded-full bg-[#0c1527] hover:bg-[#ac2428] text-white font-bold text-xs sm:text-sm shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 border-2 border-white/20 group backdrop-blur-md"
-        title="Cambiar a Dark Mode / Light Mode"
+        aria-label="Alternar modo oscuro"
+        class="fixed bottom-4 left-3.5 sm:bottom-6 sm:left-1 lg:left-auto lg:right-6 lg:bottom-24 z-40 flex items-center justify-center gap-2 p-3 lg:px-5 lg:py-3.5 rounded-full bg-[#0c1527] hover:bg-[#ac2428] text-white font-bold text-xs sm:text-sm shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 border-2 border-white/20 group backdrop-blur-md"
+        title="Cambiar tema"
     >
         <i data-lucide="moon" id="floating-dark-icon" class="w-4 h-4 text-[#e87377] group-hover:text-white transition"></i>
-        <span id="floating-dark-text" class="hidden sm:inline">Dark Mode</span>
+        <span id="floating-dark-text" class="hidden lg:inline">Modo oscuro</span>
     </button>
 
     <!-- ================= 9. FLOATING MINI SCHEDULING BUTTON ================= -->
@@ -1694,7 +1631,7 @@
             <!-- Modal Header -->
             <div class="bg-[#0c1527] text-white px-6 py-4 flex items-center justify-between border-b border-[#ac2428]/40">
                 <div class="flex items-center gap-3.5">
-                    <img src="uromed-logo-u.png" alt="UROMED U" class="h-8 w-auto filter drop-shadow-[0_0_8px_rgba(172,36,40,0.6)]">
+                    <img src="/marca.webp" width="186" height="304" alt="UROMED U" class="h-8 w-auto filter drop-shadow-[0_0_8px_rgba(172,36,40,0.6)]">
                     <div>
                         <h3 class="font-serif text-lg font-bold text-white leading-tight">Dr. Israel Jimenez Heredia</h3>
                         <span class="text-xs uppercase tracking-wider text-[#e87377] block font-semibold">UROMED • Protocolo Digital de Tratamiento</span>
@@ -2017,41 +1954,7 @@
     <!-- ================= JAVASCRIPT LOGIC (APPLE-GRADE INTERACTION & ANIMATION) ================= -->
     <script>
         // Initialize Lucide Icons
-        lucide.createIcons();
-
-        // 1. Splash Screen Logic (Apple-Style U of UROMED appears and gracefully disappears)
-        const splashOverlay = document.getElementById('uromed-splash');
-        const splashLogo = document.getElementById('splash-logo');
-        const splashText = document.getElementById('splash-text');
-        const splashAura = document.getElementById('splash-aura');
-
-        const dismissSplash = () => {
-            if (!splashOverlay) return;
-            splashOverlay.style.transition = "opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1)";
-            splashOverlay.style.opacity = "0";
-            splashOverlay.style.pointerEvents = "none";
-            splashOverlay.style.transform = "scale(1.02)";
-            setTimeout(() => {
-                splashOverlay.style.display = 'none';
-            }, 900);
-        };
-
-        // Apple-style entrance: blur focus + smooth scale settling
-        setTimeout(() => {
-            if (splashLogo) {
-                splashLogo.style.filter = "blur(0px)";
-                splashLogo.classList.remove('scale-105', 'opacity-0');
-                splashLogo.classList.add('scale-100', 'opacity-100');
-            }
-            if (splashText) {
-                splashText.classList.remove('opacity-0', 'translate-y-3');
-                splashText.classList.add('opacity-100', 'translate-y-0');
-            }
-        }, 140);
-
-        // Auto dismiss after ~3.65 seconds (extended +2s for full brand appreciation)
-        setTimeout(dismissSplash, 3650);
-        if (splashOverlay) splashOverlay.addEventListener('click', dismissSplash);
+        if (window.lucide) lucide.createIcons();
 
         // 2. Apple-Grade Scroll Reveal Observer
         const observerOptions = {
@@ -2078,10 +1981,17 @@
 
         // 3. Mobile Menu Toggle
         const mobileBtn = document.getElementById('mobile-menu-btn');
-        const navLinks = document.getElementById('nav-links');
+        const navLinks = document.getElementById('mobile-menu-drawer');
         if (mobileBtn && navLinks) {
             mobileBtn.addEventListener('click', () => {
-                navLinks.classList.toggle('hidden');
+                const closed = navLinks.classList.toggle('hidden');
+                mobileBtn.setAttribute('aria-expanded', String(!closed));
+            });
+            navLinks.addEventListener('click', e => {
+                if (e.target.closest('a')) {
+                    navLinks.classList.add('hidden');
+                    mobileBtn.setAttribute('aria-expanded', 'false');
+                }
             });
         }
 
@@ -2095,6 +2005,10 @@
         window.addEventListener('scroll', () => {
             const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
             const delta = currentScrollY - lastScrollY;
+            if (mobileBtn?.getAttribute('aria-expanded') === 'true' && mobileBtn.offsetWidth) {
+                lastScrollY = currentScrollY;
+                return;
+            }
             
             // En la parte superior de la página: siempre visible y estable
             if (currentScrollY <= 45) {
@@ -2161,7 +2075,7 @@
                 document.documentElement.classList.add('dark', 'dark-mode');
                 if (themeText) themeText.textContent = "Light Mode";
                 if (themeIcon) themeIcon.setAttribute('data-lucide', 'sun');
-                if (floatingDarkText) floatingDarkText.textContent = "Light Mode";
+                if (floatingDarkText) floatingDarkText.textContent = "Modo claro";
                 if (floatingDarkIcon) floatingDarkIcon.setAttribute('data-lucide', 'sun');
                 try { localStorage.setItem('uromed-theme', 'dark'); } catch(e){}
             } else {
@@ -2169,7 +2083,7 @@
                 document.documentElement.classList.remove('dark', 'dark-mode');
                 if (themeText) themeText.textContent = "Dark Mode";
                 if (themeIcon) themeIcon.setAttribute('data-lucide', 'moon');
-                if (floatingDarkText) floatingDarkText.textContent = "Dark Mode";
+                if (floatingDarkText) floatingDarkText.textContent = "Modo oscuro";
                 if (floatingDarkIcon) floatingDarkIcon.setAttribute('data-lucide', 'moon');
                 try { localStorage.setItem('uromed-theme', 'light'); } catch(e){}
             }
